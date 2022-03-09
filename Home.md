@@ -1,30 +1,12 @@
-# QPlasma Wiki: oracletool
-The `oracletool` allows to describe a circuit in a text file.
-It can draw the circuit (using the qiskit toolkit), calculate output states (using the QuEST c++ library) at different points of a circuit and for several input states.
-To launch the oracletool:<br>
-`python3 [path_to_oracletool.py]/oracletool.py [project_name] [path_to_c_exe]/oracletool  
-        [working_directory_where_an_input_file_is] [n_mpi_processors]`<br>
-Here, the project name defines the name of an input file.<br>
-For example, you can do it from the QPlasma folder as: <br>
-`python3 ./pylib/oracletool.py [project_name] ./oracletool/buildcpu/oracletool  
-        [working_directory_where_an_input_file_is] [n_mpi_processors]`
-
-If you create a local python environment in the folder `QPlasma` and install all necessary python modules, where you need at least `qiskit` and `matplotlib` modules:<br>
-`virtualenv [qplasma-env]` <br>
-`source [qplasma-env]/bin/activate` <br>
-`pip install --upgrade pip` <br>
-`pip install numpy matplotlib scipy qiskit`
-
-In this case, before launching the `oracletool`, you have to activate the local environment:
-`source [qplasma-env]/bin/activate`
-
-REMARK: the code was tested only on Ubuntu 18.04.
+# Oracletool
+The `oracletool` constructs a quantum circuit from the `.circuit` file.
 
 ## Input file 
-An input file (its name has to be `[project_name].oracle`) for the `oracletool` is a plain text file. 
+The input file (its name has to be `[oracle name].oracle`) for the `oracletool` is a plain text file. 
 Comments are indicated via the `//` symbol. 
-Text in an input file is case insensitive. <br>
-It is assumed that a qubit with `id=0` is the least significant one. The least significant qubit is placed at the bottom of a quantum circuit, and it is the most right qubit in a quantum state.
+Text in the input file is case insensitive. <br>
+It is assumed that a qubit with `id=0` is the least significant one. 
+The least significant qubit is placed at the bottom of a quantum circuit, and it is the most right qubit in the state vector.
 
 A quantum circuit can have several registers.
 The first added register is the most significant, it is put at the top of a circuit.
