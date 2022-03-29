@@ -209,3 +209,10 @@ Swap (exchange) states between two sets of qubits:<br>
 `Rc(az, ay) = Ry(ay).Rz(az)` can be used to encode a complex value `cos(ay/2)*exp(-i*az/2)`.
 
 `gate Rc [target_qubits] [az] [ay] [control] end_gate`
+
+### Quantum Fourier Transform
+
+`gate Fourier [target_qubits] [control] end_gate`
+
+Here, `[target_qubits]` are the qubits where the QFT circuit will be placed.
+
