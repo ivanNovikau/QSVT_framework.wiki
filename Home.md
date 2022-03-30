@@ -238,5 +238,7 @@ where `ny` is the number of qubits in the set `reg-y`.
 
 The circuits `[circuit_name_of_A]` and `[circuit_name_of_INIT]` must be declared in the same `.oracle` file, and their structure must be described BEFORE the creation of the phase estimation gate.
 
+Make sure that the number of qubits in `[target_qubits_of_A]` corresponds to the number of qubits in `[circuit_name_of_A]` (as well as in `[circuit_name_of_INIT]`).
+
 
 
