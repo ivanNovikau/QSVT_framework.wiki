@@ -216,3 +216,27 @@ Swap (exchange) states between two sets of qubits:<br>
 
 Here, `[target_qubits]` are the qubits where the QFT circuit will be placed.
 
+### Phase Estimation
+
+`gate PE [target_qubits_of_A] [circuit_name_of_A] [circuit_name_of_INIT] [target_qubits_of_y] [control]`
+
+The Phase Estimation (PE) operator calculates an eigenphase of an operator `A` and writes this phase down to the set of qubits `reg-y` in a form of an integer `y`. 
+The eigenstate corresponding to the eigenphase of interest is prepared by the operator `INIT`.
+Then, the eigenphase can be calculated as 
+
+`eigenphase = 2*pi*y/2^ny,`
+
+where `ny` is the number of qubits in the set `reg-y`.
+
+`[target_qubits_of_A]` are the target qubits (written in the form of the register pattern), where the operator `A` seats.
+
+`[circuit_name_of_A]` is the name of the circuit that describes the action of the operator `A`.
+
+`[circuit_name_of_INIT]` is the name of the circuit that describes the action of the operator `INIT`.
+
+`[target_qubits_of_y]` are the qubits, where the integer `y` is written to (set of qubits `reg-y`).
+
+The circuits `[circuit_name_of_A]` and `[circuit_name_of_INIT]` must be declared in the same `.oracle` file, and their structure must be described BEFORE the creation of the phase estimation gate.
+
+
+
