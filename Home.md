@@ -201,6 +201,15 @@ where `[target_qubits]` is a set of qubits which common state will be increased 
 The same as the adder, but it decreases by one an integer written in the quantum state:<br>
 `gate subtractor1 [target_qubits] [control] end_gate`
 
+### Adder
+`gate adder [target_qubits_v1] [target_qubits_v2] [target_qubits_c] [control] end_gate` <br>
+Add the variable `v1` encoded within the register `target_qubits_v1` to the variable `v2` (which is encoded in `target_qubits_v2`).
+The sum `v1 + v2` is written to the qubits `[target_qubits_c[0], target_qubits_v2[:]]`, where the qubit `target_qubits_c[0]` stores the most significant bit of the sum.<br>
+The three target registers must be of the same size.<br>
+The register `target_qubits_c` must be initialized in the zero state. 
+The qubits of the register store the carry bits during the summation.
+The qubits `target_qubits_c[1:]` are returned in the zero state.
+
 ### Swap
 Swap (exchange) states between two sets of qubits:<br>
 `gate swap [qubit_set_1] [qubit_set_2] [control] end_gate`
