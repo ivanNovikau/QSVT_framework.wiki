@@ -207,7 +207,7 @@ Add the variable `v1` encoded within the register `target_qubits_v1` to the vari
 The sum `v1 + v2` is written to the qubits `[target_qubits_c[0], target_qubits_v2[:]]`, where the qubit `target_qubits_c[0]` stores the most significant bit of the sum.<br>
 The three target registers must be of the same size.<br>
 The register `target_qubits_c` must be initialized in the zero state. 
-The qubits of the register store the carry bits during the summation.
+The qubits of the register store the carry bits during the addition.
 The qubits `target_qubits_c[1:]` are returned in the zero state.
 
 ### Swap
