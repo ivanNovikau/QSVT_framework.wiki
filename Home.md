@@ -75,6 +75,14 @@ Taking into account the previously declared circuit `U`, one can consider the fo
 
 Here, one has three initial states. The `oracletool` will calculate output states from `U` for each of these initial states.
 
+The oracle can also read the initial state from the .init_state file if the keyword `INIT_FILE` is written:
+
+>EXAMPLE:<br>
+`INPUT_STATES`<br>
+`INIT_FILE`
+`END_INPUT_STATES` <br>
+
+
 ## Section CIRCUIT_STRUCTURE
 Indicate the structure of a particular circuit.
 The circuit must have been declared in the `CIRCUITS_DECLARATION` section.
