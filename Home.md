@@ -79,7 +79,7 @@ The oracle can also read the initial state from the .init_state file if the keyw
 
 >EXAMPLE:<br>
 `INPUT_STATES`<br>
-`INIT_FILE`
+`INIT_FILE`   <br>
 `END_INPUT_STATES` <br>
 
 
