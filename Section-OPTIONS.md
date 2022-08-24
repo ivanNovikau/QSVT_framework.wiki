@@ -2,11 +2,11 @@ Section where the user indicates necessary output files, output data and what to
 
 >EXAMPLE:       <br>
 `OPTIONS`                <br>
-`sel_compute_output all` <br>
-`sel_print_output  all`  <br>
-`flag_circuit 1`         <br>
-`flag_tex     1`         <br>
-`tex_CL  10`             <br>
+   `sel_compute_output all` <br>
+   `sel_print_output  all`  <br>
+   `flag_circuit 1`         <br>
+   `flag_tex     1`         <br>
+   `tex_CL  10`             <br>
 `END_OPTIONS`            <br>
 
 Selectors `sel_compute_output` and `sel_print_output` can be `none`, `all` or `zero-ancillae`:<br>
