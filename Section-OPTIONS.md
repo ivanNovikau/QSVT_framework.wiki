@@ -1,5 +1,5 @@
 Section where the user indicates necessary output files, output data and what to print on the screen.
-MUST BE after the [section CIRCUITS_DECLARATION](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CIRCUITS_DECLARATION) if circuit-specific options are defined (such as `compute_prob`).
+MUST BE after the [section INPUT_STATES](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-INPUT_STATES) if circuit-specific options are defined (such as `compute_prob`).
 
 ```
 OPTIONS              
@@ -7,7 +7,9 @@ OPTIONS
    sel_print_output  all  
    flag_circuit 1         
    flag_tex     1         
-   tex_CL  10             
+   tex_CL  10      
+
+   compute_prob 1   [focus-qubits]    
 END_OPTIONS            
 ```
 
