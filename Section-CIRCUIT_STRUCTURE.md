@@ -3,9 +3,11 @@ The circuit must have been declared in the `CIRCUITS_DECLARATION` section.
 One must have only a single section `CIRCUIT_STRUCTURE` for each declared circuit.
 The general structure of the section is the following:
 
->`[circuit_name]`<br>
-`gate [gate_name] [regp for t-qubits] [pars] control [regp for c-qubits] ocontrol [regp for 0-c-qubits] end_gate`<br>
-`circuit [subcircuit-name] [subcircuit-position] [flag_output] end_circuit`
+```
+[circuit_name]
+gate    [gate_name] [regp for t-qubits] [pars] control [regp for c-qubits] ocontrol [regp for 0-c-qubits] end_gate
+circuit [subcircuit-name] [subcircuit-position] [flag_output] end_circuit
+```
 
 Here, `[regp for t-qubits]` is the [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern) for target qubits of the gate with the name `[gate_name]`.
 `[pars]` are parameters of the gate (such as the rotation angle) if necessary. 
