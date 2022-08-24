@@ -1,4 +1,5 @@
 Section where the user indicates necessary output files, output data and what to print on the screen.
+MUST BE after the [section CIRCUITS_DECLARATION](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CIRCUITS_DECLARATION).
 
 ```
 OPTIONS              
