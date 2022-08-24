@@ -1,6 +1,7 @@
 Section where the user indicates necessary output files, output data and what to print on the screen.
 
 >EXAMPLE:       <br>
+`OPTIONS`                <br>
 `sel_compute_output all` <br>
 `sel_print_output  all`  <br>
 `flag_circuit 1`         <br>
