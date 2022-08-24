@@ -1,7 +1,10 @@
-This section indicates circuit names and circuit registers:<br>
-`[circuit_name_1] [n-registers] [reg-1] [n-qubits-in-reg-1] [flag-ancilla] [reg-2] [n-qubits-in-reg-2] [flag-ancilla]` ...<br>
-`[circuit_name_2] [n-registers] [reg-1] [n-qubits-in-reg-1] [flag-ancilla] [reg-2] [n-qubits-in-reg-2] [flag-ancilla]` ...<br>
+This section indicates circuit names and circuit registers:
+
+```
+[circuit_name_1] [n-registers] [reg-1] [n-qubits-in-reg-1] [flag-ancilla] [reg-2] [n-qubits-in-reg-2] [flag-ancilla] ...
+[circuit_name_2] [n-registers] [reg-1] [n-qubits-in-reg-1] [flag-ancilla] [reg-2] [n-qubits-in-reg-2] [flag-ancilla] ...
 ...
+```
 
 `[flag-ancilla]`: if **true**, then the corresponding register is considered as an ancilla register (necessary for the Quantum Signal Processing framework).
 The input file must have only a single section `CIRCUITS_DECLARATION`.
