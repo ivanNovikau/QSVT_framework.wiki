@@ -17,7 +17,7 @@ Be default,     `sel_compute_output_  zero-ancillae`, `sel_print_output_   none`
 
 Flag `flag_circuit`: if `1`, creates `.circuit` files. By default, `0`.
 
-Flag `flag_tex`: if `1`, creates `.tex` files. By default, `1`.
+Flag `flag_tex`: if `1`, creates `.tex` files. By default, `0`.
 
 Integer `tex-CL`: length of each row in the `.tex` file. By default, `10`.
 
