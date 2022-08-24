@@ -5,3 +5,4 @@
 * [Section CIRCUITS_DECLARATION](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CIRCUITS_DECLARATION)
 * [Section INPUT_STATES](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-INPUT_STATES)
 * [Section CIRCUIT_STRUCTURE](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CIRCUIT_STRUCTURE)
+* [Condition nodes](https://github.com/ivanNovikau/QSVT_framework/wiki/Condition-nodes)
