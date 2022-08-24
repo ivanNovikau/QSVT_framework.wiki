@@ -7,3 +7,4 @@
 * [Section CIRCUIT_STRUCTURE](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CIRCUIT_STRUCTURE)
 * [Condition nodes](https://github.com/ivanNovikau/QSVT_framework/wiki/Condition-nodes)
 * [Conditional Rotation](https://github.com/ivanNovikau/QSVT_framework/wiki/Conditional-Rotation)
+* [Gates](https://github.com/ivanNovikau/QSVT_framework/wiki/Gates)
