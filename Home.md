@@ -27,37 +27,8 @@ means that one considers the bit array `|010>` in the register `v`, and the bit 
 One can also have a negative integer. If the register `s` has 4 qubits, then `s -1` means `(2^4 - 1)` that corresponds to the bit-array `|1111>`.
 Correspondingly, `s -2` means `(2^4 - 2)`, which is `|1110>`.
 
-## Section CONSTANTS
-One can use predefined constants throughout the input file.
-These constants are specified in the section `CONSTANTS`:
-
->EXAMPLE:       <br>
-`CONSTANTS`     <br>
-`nv 4`          <br>
-`par 1.2`       <br>
-`END_CONSTANTS` <br>
-
-Here, one defines two constants: `nv = 4` and `par = 1.2`.
-Later, in the text of the input file, one should use the angle brackets e.g. `<nv>` to address the constant `nv`.
-One can use constants to indicate e.g. a parameter of a rotation gate or a number of qubits in a register.
-**However, one cannot use a constant to specify the number of registers in the register pattern.**
 
 
-## Section CIRCUITS_DECLARATION
-This section indicates circuit names and circuit registers:<br>
-`[circuit_name_1] [n-registers] [reg-1] [n-qubits-in-reg-1] [flag-ancilla] [reg-2] [n-qubits-in-reg-2] [flag-ancilla]` ...<br>
-`[circuit_name_2] [n-registers] [reg-1] [n-qubits-in-reg-1] [flag-ancilla] [reg-2] [n-qubits-in-reg-2] [flag-ancilla]` ...<br>
-...
-
-`[flag-ancilla]`: if **true**, then the corresponding register is considered as an ancilla register (necessary for the Quantum Signal Processing framework).
-The input file must have only a single section `CIRCUITS_DECLARATION`.
-
->EXAMPLE:<br>
-`CIRCUITS_DECLARATION` <br>
-`OF v 3 0`    &nbsp; &nbsp; &nbsp;**//-> circuit OF has 1 register with the name v and 3 qubits.**<br>
-`OH s 4 0`    &nbsp; &nbsp; &nbsp;**//-> circuit OH has 1 register with the name s and 4 qubits.**<br>
-`U 2 v 2 1 s 4 0` &nbsp; &nbsp; &nbsp;**//-> circuit U has 2 registers: v (ancilla register) with 2 qubits and s with 4 qubits.**<br>
-`END_CIRCUITS_DECLARATION`<br>
 
 ## Section INPUT_STATES
 Indicate a circuit to compute (since several circuits can be defined) and its initial states.
