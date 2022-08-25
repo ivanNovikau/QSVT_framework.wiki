@@ -9,7 +9,7 @@ OPTIONS
    flag_tex     1         
    tex_CL  10      
 
-   compute_prob 1   [focus-qubits]    
+   compute_prob 1   [focus_qubits]    
 END_OPTIONS            
 ```
 
@@ -26,6 +26,11 @@ Flag `flag_circuit`: if `1`, creates `.circuit` files. By default, `0`.
 Flag `flag_tex`: if `1`, creates `.tex` files. By default, `0`.
 
 Integer `tex-CL`: length of each row in the `.tex` file. By default, `10`.
+
+If the keyword `compute_prob` is followed by `1`, then the [outcome probabilities](https://quest-kit.github.io/QuEST/group__calc.html#gad0cc08d52cad5062553d6f78126780cc) of all possible states on the qubits `[focus_qubits]` are computed.
+The description of the qubits in `[focus_qubits]` follows the [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern). Within a register, the qubits are automatically ordered starting from the least significant one.
+If `[focus_qubits]` includes several registers, then it is assumed that the leftmost register (firstly described) is the least significant one.
+
 
 
 
