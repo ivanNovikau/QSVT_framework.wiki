@@ -1,15 +1,21 @@
 ## Adder by one
-Add one to an integer written in the current qubit state:<br>
-`gate adder1 [target_qubits] [control] end_gate`<br>
+Add one to an integer written in the current qubit state:
+```
+gate adder1 [target_qubits] [control] end_gate
+```
 where `[target_qubits]` is a set of qubits which common state will be increased by one after the action of the gate: e.g. `|0101>` becomes `|0110>`.
 `[target_qubits]` are expressed as the register pattern.
 
 ### Subtractor by one
-The same as the adder, but it decreases by one an integer written in the quantum state:<br>
-`gate subtractor1 [target_qubits] [control] end_gate`
+The same as the adder, but it decreases by one an integer written in the quantum state:
+```
+gate subtractor1 [target_qubits] [control] end_gate
+```
 
 ## Adder
-`gate adder [target_qubits_v1] [target_qubits_v2] [target_qubits_c] [control] end_gate` <br>
+```
+gate adder [target_qubits_v1] [target_qubits_v2] [target_qubits_c] [control] end_gate
+```
 Add the variable `v1` encoded within the register `target_qubits_v1` to the variable `v2` (which is encoded in `target_qubits_v2`).
 The sum `v1 + v2` is written to the qubits `[target_qubits_c[0], target_qubits_v2[:]]`, where the qubit `target_qubits_c[0]` stores the most significant bit of the sum.<br>
 The three target registers must be of the same size.<br>
@@ -18,23 +24,29 @@ The qubits of the register store the carry bits during the addition.
 The qubits `target_qubits_c[1:]` are returned in the zero state.
 
 ## Swap
-Swap (exchange) states between two sets of qubits:<br>
-`gate swap [qubit_set_1] [qubit_set_2] [control] end_gate`
+Swap (exchange) states between two sets of qubits:
+```
+gate swap [qubit_set_1] [qubit_set_2] [control] end_gate
+```
 
 ## Rc gate
 `Rc(az, ay) = Ry(ay).Rz(az)` can be used to encode a complex value `cos(ay/2)*exp(-i*az/2)`.
-
-`gate Rc [target_qubits] [az] [ay] [control] end_gate`
+```
+gate Rc [target_qubits] <az> <ay> [control] end_gate
+```
+Here, `<az>`, `<ay>` are constants that should be defined in the [CONSTANTS section](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CONSTANTS).
 
 ## Quantum Fourier Transform
-
-`gate Fourier [target_qubits] [control] end_gate`
+```
+gate Fourier [target_qubits] [control] end_gate
+```
 
 Here, `[target_qubits]` are the qubits where the QFT circuit will be placed.
 
 ## Phase Estimation
-
-`gate PE [target_qubits_of_A] [circuit_name_of_A] [circuit_name_of_INIT] [reg-y] [control]`
+```
+gate PE [target_qubits_of_A] [circuit_name_of_A] [circuit_name_of_INIT] [reg-y] [control] end_gate
+```
 
 The Phase Estimation (PE) operator calculates an eigenphase of the operator `A` and writes this phase down to the set of qubits `reg-y`.
 Each bitstring in `reg-y` encodes an integer `y`. The bitstring with the highest amplitude encodes `y` related to the eigenphase of interest.
@@ -57,3 +69,31 @@ where `ny` is the number of qubits in `reg-y`.
 The circuits `[circuit_name_of_A]` and `[circuit_name_of_INIT]` must be described in the same `.oracle` file, and their structure must be described BEFORE the creation of the phase estimation gate.
 
 Make sure that the number of qubits in `[target_qubits_of_A]` corresponds to the number of qubits defined for the circuit `[circuit_name_of_A]` and `[circuit_name_of_INIT]` in the [declaration section](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CIRCUITS_DECLARATION).
+
+
+### QSVT
+The gate constructs a Quantum Singular Value Transformation circuit:
+```
+gate QSVT [name] [qsvt-ancillae] [BE-circuit-name] [BE-qubits] [control] end_gate
+```
+Here, `[name]` is the name of the QSVT circuit. The QSVT parameters such as the file names, where the QSVT angles are given, are defined in a separate file called `[name].qsvt`., which is a simple text file.
+To construct e.g., an odd polynomial, the `[name].qsvt` should look like this:
+```
+odd [file-name-with-angles-without-file-format]
+```
+For an arbitrary polynomial, the `[name].qsvt` should look like this:
+```
+odd [file-name-with-angles-for-odd-part-without-file-format]
+even [file-name-with-angles-for-even-part-without-file-format]
+```
+
+`[qsvt-ancillae]` - an ancilla (given as [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern)), where the QSVT single rotations are placed, and if necessary an ancilla used to perform the Linear Combination of Unitaries (LCU) to construct an arbitrary (without definite parity) polynomial.
+
+`[BE-circuit-name]` is the name of the circuit, where the block-encoding oracle is defined (e.g., where the system Hamiltonian is encoded to perform the QSVT Hamiltonian simulation).
+The circuit `[BE-circuit-name]` must be defined in the same `.oracle` file and described prior to the QSVT gate.  
+
+`[BE-qubits]` qubits (given as [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern)), where the block-encoding oracle is placed.
+
+
+
+
