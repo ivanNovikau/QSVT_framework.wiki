@@ -31,7 +31,7 @@ Circuit can be described via its subcircuits, where the position of a subcircuit
 Otherwise, `[subcircuit-position]` is the register pattern within the circuit `[circuit_name]`.
 `[subcircuit-position]` indicates bit-array(s) within one or several registers of the circuit `[circuit_name]`, and the subcircuit qubits are connected to the non-zero qubits within these bit-arrays.
 
-By default, the `oracletool` show output states after each subcircuit. To avoid this output, set `[flag_output]` to `0`. The `[flag_output]` can be omitted (in this case, `[flag_output] = 1`).
+By default, the `oracletool` does not show output states after each subcircuit. If the `[flag_output]` is omitted (in this case, `[flag_output] = 0`).
 
 ```
 CIRCUITS_DECLARATION
