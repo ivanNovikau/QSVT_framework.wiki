@@ -76,16 +76,11 @@ The gate constructs a Quantum Singular Value Transformation circuit:
 ```
 gate QSVT [name] [qsvt-ancillae] [BE-circuit-name] [BE-qubits] [control] end_gate
 ```
-Here, `[name]` is the name of the QSVT circuit. The QSVT parameters such as the file names, where the QSVT angles are given, are defined in a separate file called `[name].qsvt`., which is a simple text file.
-To construct e.g., an odd polynomial, the `[name].qsvt` should look like this:
+Here, the lower-case version of `[name]` is the name of the QSVT circuit. The QSVT parameters such as the `.hdf5` file name, where the QSVT angles are given, are defined in a separate file called `[name].qsvt`., which is a simple text file:
 ```
-odd [file-name-with-angles-without-file-format]
+filename_angles [file-name-with-angles]
 ```
-For an arbitrary polynomial, the `[name].qsvt` should look like this:
-```
-odd [file-name-with-angles-for-odd-part-without-file-format]
-even [file-name-with-angles-for-even-part-without-file-format]
-```
+The file `[file-name-with-angles]` should indicate the QSVT type (`matrix-inversion`, `hamiltonian-sim` etc.) and include the corresponding QSVT angles, as well as the QSVT parameters (QSVT approximation error, condition number for `matrix-inversion`, simulation time `hamiltonian-sim` etc.).
 
 `[qsvt-ancillae]` - an ancilla (given as [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern)), where the QSVT single rotations are placed, and if necessary an ancilla used to perform the Linear Combination of Unitaries (LCU) to construct an arbitrary (without definite parity) polynomial.
 
