@@ -1,13 +1,13 @@
 ## Adder by one
-Add one to an integer written in the current qubit state:
+Add one to the integer encoded in the current qubit state:
 ```
 gate adder1 [target_qubits] [control] end_gate
 ```
-where `[target_qubits]` is a set of qubits which common state will be increased by one after the action of the gate: e.g. `|0101>` becomes `|0110>`.
-`[target_qubits]` are expressed as the register pattern.
+where `[target_qubits]` is the set of qubits whose state will be increased by one after the action of the gate: e.g., `|0101>` becomes `|0110>`.
+`[target_qubits]` are expressed as the [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern).
 
 ### Subtractor by one
-The same as the adder, but it decreases by one an integer written in the quantum state:
+The same as the adder, but it decreases by one the integer written in the quantum state:
 ```
 gate subtractor1 [target_qubits] [control] end_gate
 ```
@@ -34,7 +34,7 @@ gate swap [qubit_set_1] [qubit_set_2] [control] end_gate
 ```
 gate Rc [target_qubits] <az> <ay> [control] end_gate
 ```
-Here, `<az>`, `<ay>` are constants that should be defined in the [CONSTANTS section](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CONSTANTS).
+Here, `<az>`, `<ay>` are constants that can be defined in the [CONSTANTS section](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CONSTANTS) or written directly as numbers.
 
 ## Quantum Fourier Transform
 ```
@@ -54,7 +54,7 @@ Each bitstring in `reg-y` encodes an integer `y`. The bitstring with the highest
 The eigenstate corresponding to the eigenphase of interest is prepared by the operator `INIT`.
 The eigenphase can be calculated as 
 
-`eigenphase = 2*pi*y/2^ny,`
+`eigenphase = pi*y/2^ny,`
 
 where `ny` is the number of qubits in `reg-y`.
 
@@ -76,14 +76,14 @@ The gate constructs a Quantum Singular Value Transformation circuit:
 ```
 gate QSVT [name] [qsvt-ancillae] [BE-circuit-name] [BE-qubits] [control] end_gate
 ```
-Here, the lower-case version of `[name]` is the name of the QSVT circuit. The QSVT parameters such as the `.hdf5` file name, where the QSVT angles are given, are defined in a separate file called `[name].qsvt`., which is a simple text file:
+Here, the lower-case version of `[name]` is the name of the QSVT circuit. The QSVT parameters such as the `.hdf5` file name, where the QSVT angles are given, are defined in a separate file called `[name].qsvt`, which is a simple text file:
 ```
 filename_angles [file-name-with-angles]
 ```
 The `.hdf5` file `[file-name-with-angles]` should indicate the QSVT type (`matrix-inversion`, `hamiltonian-sim` etc.) and include the corresponding QSVT angles, as well as the QSVT parameters (QSVT approximation error, condition number for `matrix-inversion`, simulation time `hamiltonian-sim` etc.).
 The QSVT angles can be calculated e.g., by using [QSPPACK](https://github.com/qsppack/QSPPACK).
 
-`[qsvt-ancillae]` - an ancilla (given as [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern)), where the QSVT single rotations are placed, and if necessary an ancilla used to perform the Linear Combination of Unitaries (LCU) to construct an arbitrary (without definite parity) polynomial.
+`[qsvt-ancillae]` - an ancilla (given as [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern)), where the QSVT single rotations are placed, and if necessary, an ancilla used to perform the Linear Combination of Unitaries (LCU) to construct an arbitrary (without definite parity) polynomial.
 
 `[BE-circuit-name]` is the name of the circuit, where the block-encoding oracle is defined (e.g., where the system Hamiltonian is encoded to perform the QSVT Hamiltonian simulation).
 The circuit `[BE-circuit-name]` must be defined in the same `.oracle` file and described prior to the QSVT gate.  
