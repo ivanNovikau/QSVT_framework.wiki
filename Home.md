@@ -1,5 +1,5 @@
 # Oracletool
-The `oracletool` constructs a quantum circuit from the `.circuit` file.
+The `oracletool` constructs a quantum circuit from the `.oracle` file.
 
 ## Input file 
 The input file (its name has to be `[oracle name].oracle`) for the `oracletool` is a plain text file. 
