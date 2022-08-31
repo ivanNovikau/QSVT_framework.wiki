@@ -1,5 +1,4 @@
-Condition nodes
-A standard way to specify condition nodes of a gate or of a subcircuit is to use the keywords `control` and `ocontrol`.
+A standard way to specify condition nodes of a gate is to use the keywords `control` and `ocontrol`.
 The first one indicates the conditioning on a qubit `= 1`, while the latter is the conditioning on a qubit `= 0`. 
 
 ```
