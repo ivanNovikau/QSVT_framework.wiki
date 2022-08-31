@@ -8,3 +8,4 @@
 * [Condition nodes](https://github.com/ivanNovikau/QSVT_framework/wiki/Condition-nodes)
 * [Conditional Rotation](https://github.com/ivanNovikau/QSVT_framework/wiki/Conditional-Rotation)
 * [Gates](https://github.com/ivanNovikau/QSVT_framework/wiki/Gates)
+* [References](https://github.com/ivanNovikau/QSVT_framework/wiki/References)
