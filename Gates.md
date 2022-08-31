@@ -80,7 +80,8 @@ Here, the lower-case version of `[name]` is the name of the QSVT circuit. The QS
 ```
 filename_angles [file-name-with-angles]
 ```
-The file `[file-name-with-angles]` should indicate the QSVT type (`matrix-inversion`, `hamiltonian-sim` etc.) and include the corresponding QSVT angles, as well as the QSVT parameters (QSVT approximation error, condition number for `matrix-inversion`, simulation time `hamiltonian-sim` etc.).
+The `.hdf5` file `[file-name-with-angles]` should indicate the QSVT type (`matrix-inversion`, `hamiltonian-sim` etc.) and include the corresponding QSVT angles, as well as the QSVT parameters (QSVT approximation error, condition number for `matrix-inversion`, simulation time `hamiltonian-sim` etc.).
+The QSVT angles can be calculated e.g., by using [QSPPACK](https://github.com/qsppack/QSPPACK).
 
 `[qsvt-ancillae]` - an ancilla (given as [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern)), where the QSVT single rotations are placed, and if necessary an ancilla used to perform the Linear Combination of Unitaries (LCU) to construct an arbitrary (without definite parity) polynomial.
 
