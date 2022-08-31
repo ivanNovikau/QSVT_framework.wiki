@@ -6,7 +6,7 @@ This section indicates circuit names and circuit registers:
 ...
 ```
 
-`[flag-ancilla]`: if **true**, then the corresponding register is considered as an ancilla register (necessary for the Quantum Signal Processing framework).
+if `[flag-ancilla] = 1`, then the corresponding register is considered as an ancilla register.
 The input file must have only a single section `CIRCUITS_DECLARATION`.
 
 ```
