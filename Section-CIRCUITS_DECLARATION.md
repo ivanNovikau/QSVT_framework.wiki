@@ -16,3 +16,4 @@ CIRCUITS_DECLARATION
    U 2 v 2 1 s 4 0  // circuit U has 2 registers: v (ancilla register) with 2 qubits and s with 4 qubits.
 END_CIRCUITS_DECLARATION
 ```
+Also, in the circuit `U`, the register 's' is the less significant than the register `v`.
