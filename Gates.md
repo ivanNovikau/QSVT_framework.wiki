@@ -48,9 +48,9 @@ Here, `[target_qubits]` are the qubits where the QFT circuit will be placed.
 ```
 gate SIN [anc-rotations] <alpha0> <alpha1> [condition-qubits]  [control] end_gate
 ```
-Create the profile `sin(x)`, where `x = alpha0 + j*dx`, `j = [0, Nx-1]`, `Nx = 2^size([condition-qubits])`, `dx = 2*alpha1/Nx`.
+Create the profile `sin(x)`, where `x_j = alpha0 + j*dx`, `j = [0, Nx-1]`, `Nx = 2^size([condition-qubits])`, `dx = 2*alpha1/Nx`.
 The `sin(x)` is created by Ry gates sitting on the ancilla qubit `[anc-rotations]` (should be a single qubit) and conditioned by the qubits `[condition-qubits]`.
-For the given integer `j` encoded as a bitstring in `[condition-qubits]`, the gate returns `sin(x)` as the amplitude of the state, where the ancilla `[anc-rotations]` is in the zero state.
+For the given integer `j` encoded as a bitstring in `[condition-qubits]`, the gate returns `sin(x_j)` as the amplitude of the state, where the ancilla `[anc-rotations]` is in the zero state.
 The qubits `[anc-rotations]` and `[condition-qubits]` are written as [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern).
 
 
