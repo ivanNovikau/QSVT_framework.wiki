@@ -9,4 +9,4 @@ The least significant qubit is placed at the bottom of the quantum circuit, and 
 A quantum circuit can have several registers.
 The first added register is the most significant, it is placed at the top of the circuit.
 The sum of the sizes of all registers defines the total number of qubits in the circuit
-(a register size is the number of qubits in it).
+(register size is the number of qubits in it).
