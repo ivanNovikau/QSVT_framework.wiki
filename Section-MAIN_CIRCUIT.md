@@ -1,6 +1,6 @@
 Indicate the circuit to compute (since several circuits can be defined) and its initial states.
 If several initial states are indicated, then the `oracletool` will calculate output states for each of these input states. 
-The input file must have only a single section `MAIN_CIRCUIT`.
+The `.oracle` file must have only one `MAIN_CIRCUIT` section.
 Taking into account the [previously declared circuit](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CIRCUITS_DECLARATION) `U`, one can consider the following example:
 
 ```
