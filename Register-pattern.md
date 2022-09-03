@@ -1,4 +1,4 @@
-The pattern indicates the number of registers to consider, the register name and an integer, which is converted in a bitstring:
+The pattern indicates the number of registers to consider, the register name and an integer, which is converted into a bitstring:
 ```
 [n-regs] [name-reg-1] [int-1] [name-reg-2] [int-2]...
 ```
