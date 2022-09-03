@@ -3,8 +3,7 @@ The `oracletool` constructs a quantum circuit from a `.oracle` file.
 
 ## Input file 
 The input file, `[oracle name].oracle`, is a plain text file. 
-Comments are indicated by the `//` symbol. 
-It is assumed that a qubit with `id=0` is the least significant one. 
+Comments are indicated by the `//` symbol.  
 The least significant qubit is placed at the bottom of the quantum circuit, and it is the rightmost qubit in the state vector.
 
 A quantum circuit can have several registers.
