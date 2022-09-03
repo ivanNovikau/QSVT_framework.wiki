@@ -1,5 +1,5 @@
 Indicate the structure of a particular circuit.
-The circuit must have been declared in the [CIRCUITS-DECLARATION section](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CIRCUITS_DECLARATION).
+The circuit must have been declared in the [CIRCUITS_DECLARATION section](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CIRCUITS_DECLARATION).
 One must have only a single section `CIRCUIT_STRUCTURE` for each declared circuit.
 The general structure of the section is the following:
 
