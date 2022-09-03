@@ -18,8 +18,6 @@ Here, one has three initial states. The `oracletool` will calculate output state
 
 If the keyword `compute_prob` is present and is followed by `1`, then the [outcome probabilities](https://quest-kit.github.io/QuEST/group__calc.html#gad0cc08d52cad5062553d6f78126780cc) of all possible states on the qubits `[focus_qubits]` are computed.
 The description of the qubits in `[focus_qubits]` follows the [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern). 
-Within a register, the qubits are automatically ordered starting from the least significant one.
-If the `[focus_qubits]` includes several registers, then it is assumed that the leftmost register (firstly described) is the least significant one.
 
 The oracle can also read the initial state from the `[oracle-name]_INIT_STATE.hdf5` file if the keyword `INIT_FILE` is written:
 
