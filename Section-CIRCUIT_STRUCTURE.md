@@ -57,8 +57,6 @@ These bit-arrays are converted into the array `[ v[1], v[0], s[3], s[0] ]`, whic
 `OH: s[2] -> U: v[0]`<br>
 `OH: s[3] -> U: v[1]`
 
-Note that in `circuit OH 2 s 9 v 3 end_circuit`, the registers are indicated starting from the least significant register, which is different with respect to the order of registers in the [declaration section](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CIRCUITS_DECLARATION).
-
 If one wants to create a complex conjugated gate or subcircuit, one should use `igate` and `icircuit`:<br>
 `igate    ... end_gate`    <br>
 `icircuit ... end_circuit` <br>
