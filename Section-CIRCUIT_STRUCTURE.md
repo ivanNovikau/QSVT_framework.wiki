@@ -1,6 +1,6 @@
 Indicate the structure of a particular circuit.
 The circuit must have been declared in the [CIRCUITS_DECLARATION section](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CIRCUITS_DECLARATION).
-One must have only a single section `CIRCUIT_STRUCTURE` for each declared circuit.
+The `.oracle` file must have only one `CIRCUIT_STRUCTURE` section for each declared circuit.
 The general structure of the section is the following:
 
 ```
@@ -27,9 +27,10 @@ CIRCUIT_STRUCTURE OH
 END_CIRCUIT_STRUCTURE
 ```
 
-Circuit can be described via its subcircuits, where the position of the subcircuit `[subcircuit-name]` is indicated by `[subcircuit-position]`. If `[subcircuit-position]` is `-1`, then the subcircuit qubits are connected to the qubits of the circuit `[circuit_name]` in an ascending order starting from the least significant qubit.
-Otherwise, `[subcircuit-position]` is the register pattern within the circuit `[circuit_name]`.
+Circuit can be described via its subcircuits, where the position of the subcircuit `[subcircuit-name]` is indicated by `[subcircuit-position]`. If `[subcircuit-position]` is `-1`, then the subcircuit qubits are connected to the qubits of the circuit `[circuit_name]` in ascending order starting from the least significant qubit.
+Otherwise, `[subcircuit-position]` is the [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern) within the circuit `[circuit_name]`.
 `[subcircuit-position]` indicates bit-array(s) within one or several registers of the circuit `[circuit_name]`, and the subcircuit qubits are connected to the non-zero qubits within these bit-arrays.
+Qubits of `[subcircuit-name]` are also connected to qubits of `[circuit_name]` in ascending order from less to more significant qubits.
 
 ```
 CIRCUITS_DECLARATION
