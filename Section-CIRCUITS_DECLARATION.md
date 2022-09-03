@@ -7,7 +7,7 @@ This section indicates circuit names and circuit registers:
 ```
 
 if `[flag-ancilla] = 1`, then the corresponding register is considered as an ancilla register.
-The input file must have only a single section `CIRCUITS_DECLARATION`.
+The `.oracle` file must have only one `CIRCUITS_DECLARATION` section.
 
 ```
 CIRCUITS_DECLARATION 
