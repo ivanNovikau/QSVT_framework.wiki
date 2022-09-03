@@ -2,6 +2,7 @@ The pattern indicates the number of registers to consider, the register name and
 ```
 [n-regs] [name-reg-1] [int-1] [name-reg-2] [int-2]...
 ```
+The registers and qubits within them are automatically sorted from less to more significant.
 
 If one needs only one register, one can omit the number of registers:
 ```
