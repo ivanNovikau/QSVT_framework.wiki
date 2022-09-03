@@ -1,16 +1,13 @@
-## Adder by one
-Add one to the integer encoded in the current qubit state:
-```
-gate adder1 [target_qubits] [control] end_gate
-```
-where `[target_qubits]` is the set of qubits whose state will be increased by one after the action of the gate: e.g., `|0101>` becomes `|0110>`.
-`[target_qubits]` are expressed as the [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern).
+## Incrementor and Decrementor
 
-### Subtractor by one
-The same as the adder, but it decreases by one the integer written in the quantum state:
 ```
+gate adder1      [target_qubits] [control] end_gate
 gate subtractor1 [target_qubits] [control] end_gate
 ```
+Increment/decrement the integer encoded within the qubits `[target_qubits]` (which are expressed as the [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern)): e.g., `|0101>` becomes `|0110>` or `|0101>` becomes `|0100>`.
+
+
+
 
 ## Adder
 ```
