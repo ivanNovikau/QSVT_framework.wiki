@@ -3,7 +3,7 @@
 * [Section CONSTANTS](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CONSTANTS) 
 * [Section OPTIONS](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-OPTIONS)
 * [Section CIRCUITS_DECLARATION](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CIRCUITS_DECLARATION)
-* [Section INPUT_STATES](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-INPUT_STATES)
+* [Section MAIN_CIRCUIT](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-INPUT_STATES)
 * [Section CIRCUIT_STRUCTURE](https://github.com/ivanNovikau/QSVT_framework/wiki/Section-CIRCUIT_STRUCTURE)
 * [Condition nodes](https://github.com/ivanNovikau/QSVT_framework/wiki/Condition-nodes)
 * [Conditional Rotation](https://github.com/ivanNovikau/QSVT_framework/wiki/Conditional-Rotation)
