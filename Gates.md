@@ -1,11 +1,11 @@
 ## Incrementor and Decrementor
 
 ```
-gate adder1      [target_qubits] [control] end_gate
-gate subtractor1 [target_qubits] [control] end_gate
+gate incrementor [target_qubits] [control] end_gate
+gate decrementor [target_qubits] [control] end_gate
 ```
 Increment/decrement the integer encoded within the qubits `[target_qubits]` (which are expressed as the [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern)): e.g., `|0101>` becomes `|0110>` or `|0101>` becomes `|0100>`.
-
+Old notation: `adder1`, `subtractor1`.
 
 
 
