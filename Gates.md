@@ -8,6 +8,30 @@ Increment/decrement the integer encoded within the qubits `[target_qubits]` (whi
 Old notation: `adder1`, `subtractor1`.
 
 
+## Adder of a fixed unsigned integer
+```
+gate AdderFixed [target_qubits] <predefined_uint> [carry_qubit] end_gate
+```
+Add the unsigned integer `<predefined_uint>` to the unsigned integer encoded in the qubits `[target_qubits]`. The gate writes the result back to `[target_qubits]` and to the carry qubit `[carry_qubit]`.
+This is a slightly modified version of the adder presented in Ref. [[7]](https://github.com/ivanNovikau/QSVT_framework/wiki/References).
+
+## Subtractor of a fixed unsigned integer
+```
+gate SubtractorFixed [target_qubits] <predefined_uint> [sign_qubit] end_gate
+```
+Subtract `<predefined_uint>` from the unsigned integer encoded in `[target_qubits]`. The gate writes the result back to `[target_qubits]`. The sign of the result is defined by the qubit `[carry_qubit]`.
+In particular, the output `|1>|0...00>` corresponds to `-1` (where the first register is `[carry_qubit]`, the second register is `[target_qubits]`); `|1>|0...01>` is `-2`, etc.
+
+The implementation of the gate is based on the `AdderFixed` (see Ref. [[7]](https://github.com/ivanNovikau/QSVT_framework/wiki/References)).
+
+## Comparator with a fixed unsigned integer
+```
+gate ComparatorFixed [target_qubits] <predefined_uint> [qus_comp] end_gate
+```
+Inverts the second (more significant) qubit in `[qus_comp]` if `<predefined_uint>` is strictly more than the unsigned integer encoded within `[target_qubits]`. 
+The qubits `[target_qubits]` and the first qubit in `[qus_comp]` (which are used for the computation within the gate) are left untouched.
+
+The implementation of the gate is based on the `SubtractorFixed` (see Ref. [[7]](https://github.com/ivanNovikau/QSVT_framework/wiki/References)).
 
 ## Adder
 ```
