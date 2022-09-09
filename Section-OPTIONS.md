@@ -13,7 +13,7 @@ END_OPTIONS
 
 Selectors `sel_compute_output` and `sel_print_output` can be `none`, `all` or `zero-ancillae`:<br>
 - `none` print (on the screen)/compute nothing; 
-- `zero-ancillae` print/compute only the states where the most signficicant ancilla qubits are in the zero states;
+- `zero-ancillae` print/compute only the states where the most significant ancilla qubits are in the zero states;
 - `sel_compute_output   all`  compute all output states (and separately, the states where the ancilla qubits are in the zero states); 
 - `sel_print_output   all`  print all output states (do NOT print separately the states where the ancilla qubits are in the zero states).
 
