@@ -37,12 +37,21 @@ The implementation of the gate is based on the `SubtractorFixed` (see Ref. [[7]]
 ```
 gate adder [target_qubits_v1] [target_qubits_v2] [target_qubits_c] [control] end_gate
 ```
-Add the variable `v1` encoded within the register `target_qubits_v1` to the variable `v2` (which is encoded in `target_qubits_v2`).
+Add the unsigned integer `v1` encoded within the register `target_qubits_v1` to the unsigned integer `v2` (which is encoded in `target_qubits_v2`).
 The sum `v1 + v2` is written to the qubits `[target_qubits_c[0], target_qubits_v2[:]]`, where the qubit `target_qubits_c[0]` stores the most significant bit of the sum.<br>
 The three target registers must be of the same size.<br>
 The register `target_qubits_c` must be initialized in the zero state. 
 The qubits of the register store the carry bits during the addition.
 The qubits `target_qubits_c[1:]` are returned in the zero state.
+
+## Subtractor
+```
+gate subtractor [target_qubits_v1] [target_qubits_v2] [target_qubits_c] [control] end_gate
+```
+The subtractor computes the difference `uint2 - uint1`, where the unsigned integers `uint1` and `uint2` are encoded into the bitstrings in the qubits `[target_qubits_v1]`, `[target_qubits_v2]`, respectively.
+The three registers: `[target_qubits_v1]`, `[target_qubits_v2]` and `[target_qubits_c]`, - must be of the same size.
+If the difference is negative, then the gate inverts the least significant qubit in the register `[target_qubits_c]`.
+The qubits `target_qubits_c[1:]` are always returned in the zero state.
 
 ## Swap
 Swap (exchange) states between two sets of qubits:
