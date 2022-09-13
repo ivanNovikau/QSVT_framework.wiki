@@ -133,6 +133,7 @@ The circuit `[BE-circuit-name]` must be defined in the same `.oracle` file and d
 `[BE-qubits]` qubits (given as [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern)), where the block-encoding oracle is placed.
 These qubits include input qubits, where the initial input state must be encoded, and ancilla qubits necessary for the block encoding of the system matrix.
 All ancilla qubits must be more significant than (in the circuit, must be above of) the input qubits.
+The ancillae `[qsvt-ancillae]` must be more significant than the qubits `[BE-qubits]`.
 
 
 
