@@ -118,7 +118,7 @@ The gate constructs a Quantum Singular Value Transformation circuit:
 ```
 gate QSVT [name] [qsvt-ancillae] [BE-circuit-name] [BE-qubits] [control] end_gate
 ```
-Here, the lower-case version of `[name]` is the name of the QSVT circuit. The QSVT parameters such as the `.hdf5` file name, where the QSVT angles are given, are defined in a separate file called `[name].qsvt`, which is a simple text file:
+Here, the lower-case version of `[name]` is the unique name of the QSVT circuit. The QSVT parameters such as the `.hdf5` file name, where the QSVT angles are given, are defined in a separate file called `[name].qsvt`, which is a simple text file:
 ```
 filename_angles [file-name-with-angles]
 ```
@@ -131,6 +131,8 @@ The QSVT angles can be calculated e.g., by using [QSPPACK](https://github.com/qs
 The circuit `[BE-circuit-name]` must be defined in the same `.oracle` file and described prior to the QSVT gate.  
 
 `[BE-qubits]` qubits (given as [register pattern](https://github.com/ivanNovikau/QSVT_framework/wiki/Register-pattern)), where the block-encoding oracle is placed.
+These qubits include input qubits, where the initial input state must be encoded, and ancilla qubits necessary for the block encoding of the system matrix.
+All ancilla qubits must be more significant than (in the circuit, must be above of) the input qubits.
 
 
 
