@@ -64,7 +64,7 @@ Add uint stored in the qubits `qs_v2` to the one stored in `qs_v1`.
 ```
 gate subtractor_qft [qs_v1] [qs_v2] [q_sign] [control] end_gate
 ```
-Subtract uint stored in the qubits `qs_v2` from the one stored in `qs_v1`: `v1' - 'v2'.
+Subtract uint stored in the qubits `qs_v2` from the one stored in `qs_v1`: `v1` - `v2`.
 The qubit `q_sign` is inverted if the resulting difference is negative.
 
 
