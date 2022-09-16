@@ -53,6 +53,22 @@ The three registers: `[target_qubits_v1]`, `[target_qubits_v2]` and `[target_qub
 If the difference is negative, then the gate inverts the least significant qubit in the register `[target_qubits_c]`.
 The qubits `target_qubits_c[1:]` are always returned in the zero state.
 
+## Adder by using QFT
+```
+gate adder_qft [qs_v1] [qs_v2] [q_carry] [control] end_gate
+```
+Add uint stored in the qubits `qs_v2` to the one stored in `qs_v1`. 
+`q_carry` is the carry qubit of the result.
+
+## Subtractor by using QFT
+```
+gate subtractor_qft [qs_v1] [qs_v2] [q_sign] [control] end_gate
+```
+Subtract uint stored in the qubits `qs_v2` from the one stored in `qs_v1`: `v1' - 'v2'.
+The qubit `q_sign` is inverted if the resulting difference is negative.
+
+
+
 ## Swap
 Swap (exchange) states between two sets of qubits:
 ```
