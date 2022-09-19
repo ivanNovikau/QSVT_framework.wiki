@@ -58,7 +58,7 @@ The qubits `target_qubits_c[1:]` are always returned in the zero state.
 gate adder_qft [qs_v1] [qs_v2] [q_carry] [control] end_gate
 ```
 Add uint stored in the qubits `qs_v2` to the one stored in `qs_v1`. 
-`q_carry` is the carry qubit of the result.
+`q_carry` is the carry qubit of the result. The result is written to the qubits `qs_v1` and the carry qubit `q_carry`.
 
 ## Subtractor by using QFT
 ```
@@ -66,7 +66,7 @@ gate subtractor_qft [qs_v1] [qs_v2] [q_sign] [control] end_gate
 ```
 Subtract uint stored in the qubits `qs_v2` from the one stored in `qs_v1`: `v1` - `v2`.
 The qubit `q_sign` is inverted if the resulting difference is negative.
-
+The result is written to the qubits `qs_v1` and the sign qubit `q_sign`.
 
 
 ## Swap
