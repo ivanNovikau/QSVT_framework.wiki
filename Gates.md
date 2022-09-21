@@ -19,16 +19,15 @@ This is a slightly modified version of the adder presented in Ref. [[7]](https:/
 ```
 gate SubtractorFixed [target_qubits] <predefined_uint> [sign_qubit] end_gate
 ```
-Subtract `<predefined_uint>` from the unsigned integer encoded in `[target_qubits]`. The gate writes the result back to `[target_qubits]`. The sign of the result is defined by the qubit `[carry_qubit]`.
-In particular, the output `|1>|0...00>` corresponds to `-1` (where the first register is `[carry_qubit]`, the second register is `[target_qubits]`); `|1>|0...01>` is `-2`, etc.
-
+Subtract `<predefined_uint>` from the unsigned integer encoded in `[target_qubits]`. The gate writes the result back to `[target_qubits]`. 
+The qubit `[sign_qubit]` is inverted if the resulting difference is negative.
 The implementation of the gate is based on the `AdderFixed` (see Ref. [[7]](https://github.com/ivanNovikau/QSVT_framework/wiki/References)).
 
 ## Comparator with a fixed unsigned integer
 ```
 gate ComparatorFixed [target_qubits] <predefined_uint> [qus_comp] end_gate
 ```
-Inverts the more significant qubit in `[qus_comp]` if `<predefined_uint>` is strictly more than the unsigned integer encoded within `[target_qubits]`. 
+Inverts the most significant qubit in `[qus_comp]` if `<predefined_uint>` is strictly larger than the unsigned integer encoded within `[target_qubits]`. 
 The qubits `[target_qubits]` and the less significant qubit in `[qus_comp]` (which are used for the computation within the gate) are left untouched.
 
 The implementation of the gate is based on the `SubtractorFixed` (see Ref. [[7]](https://github.com/ivanNovikau/QSVT_framework/wiki/References)).
@@ -40,18 +39,15 @@ gate adder [target_qubits_v1] [target_qubits_v2] [target_qubits_c] [control] end
 Add the unsigned integer `v1` encoded within the register `target_qubits_v1` to the unsigned integer `v2` (which is encoded in `target_qubits_v2`).
 The sum `v1 + v2` is written to the qubits `[target_qubits_c[0], target_qubits_v2[:]]`, where the qubit `target_qubits_c[0]` stores the most significant bit of the sum.<br>
 The three target registers must be of the same size.<br>
-The register `target_qubits_c` must be initialized in the zero state. 
-The qubits of the register store the carry bits during the addition.
-The qubits `target_qubits_c[1:]` are returned in the zero state.
 
 ## Subtractor
 ```
 gate subtractor [target_qubits_v1] [target_qubits_v2] [target_qubits_c] [control] end_gate
 ```
 The subtractor computes the difference `uint2 - uint1`, where the unsigned integers `uint1` and `uint2` are encoded into the bitstrings in the qubits `[target_qubits_v1]`, `[target_qubits_v2]`, respectively.
+The result is written to the qubits `[target_qubits_c[0], target_qubits_v2[:]]`
 The three registers: `[target_qubits_v1]`, `[target_qubits_v2]` and `[target_qubits_c]`, - must be of the same size.
 If the difference is negative, then the gate inverts the least significant qubit in the register `[target_qubits_c]`.
-The qubits `target_qubits_c[1:]` are always returned in the zero state.
 
 ## Adder by using QFT
 ```
