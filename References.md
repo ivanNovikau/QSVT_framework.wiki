@@ -5,3 +5,4 @@
 5. Calculation of the QSP angles ([link](https://quantum-journal.org/papers/q-2019-10-07-190/)) <br>
 6. Calculation of the QSVT angles ([link](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.103.042419)) <br>
 7. Practical Quantum Computing: Solving the Wave Equation Using a Quantum Approach ([link](https://dl.acm.org/doi/10.1145/3430030)) <br>
+8. Simulation of Linear Non-Hermitian Boundary-Value Problems with Quantum Singular-Value Transformation ([link](https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.19.054012))
